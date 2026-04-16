@@ -1,0 +1,258 @@
+/* ===== Reset & Grundeinstellungen ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #1a1a2e;
+    color: #eaeaea;
+    min-height: 100vh;
+}
+
+/* ===== Header ===== */
+header {
+    text-align: center;
+    padding: 2rem;
+    background-color: #16213e;
+    border-bottom: 2px solid #e94560;
+}
+
+header h1 {
+    font-size: 2rem;
+    color: #e94560;
+    letter-spacing: 2px;
+}
+
+/* ===== Layout ===== */
+main {
+    display: flex;
+    gap: 2rem;
+    padding: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ===== Toaster Panel ===== */
+.toaster-panel {
+    background-color: #16213e;
+    border-radius: 16px;
+    padding: 1.5rem;
+    width: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+.toaster-panel h2 {
+    text-align: center;
+    font-size: 1.4rem;
+    color: #e94560;
+}
+
+/* ===== Grafische Toaster Darstellung ===== */
+.toaster-visual {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 1rem 0;
+}
+
+.toaster-svg {
+    position: relative;
+    width: 260px;
+    height: 180px;
+}
+
+/* Gehäuse */
+.toaster-gehaeuse {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 260px;
+    height: 120px;
+    border-radius: 18px 18px 10px 10px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+    padding-top: 10px;
+    box-shadow: inset 0 -6px 12px rgba(0,0,0,0.3), 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.toaster-gehaeuse.rot  { background-color: #c0392b; }
+.toaster-gehaeuse.blau { background-color: #2980b9; }
+
+/* Schlitze oben */
+.toaster-schlitz {
+    width: 55px;
+    height: 65px;
+    background-color: rgba(0,0,0,0.45);
+    border-radius: 6px 6px 4px 4px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    overflow: hidden;
+    box-shadow: inset 0 4px 8px rgba(0,0,0,0.6);
+}
+
+/* Toast im Schlitz */
+.toast {
+    width: 47px;
+    height: 0;
+    border-radius: 3px 3px 0 0;
+    background-color: #f5cba7;
+    transition: height 0.4s ease, background-color 0.6s ease;
+}
+
+.toast.eingelegt  { height: 55px; }
+
+.toast.ungetoastet { background-color: #f5cba7; }
+.toast.leicht      { background-color: #d4a256; }
+.toast.stark       { background-color: #a0522d; }
+.toast.verbrannt   { background-color: #2c2c2c; }
+
+.toast.auswerfen {
+    animation: auswerfen 0.5s ease forwards;
+}
+
+@keyframes auswerfen {
+    0%   { height: 55px; transform: translateY(0); }
+    50%  { height: 55px; transform: translateY(-70px); }
+    100% { height: 0;    transform: translateY(0); }
+}
+
+/* Dekorativer Streifen */
+.toaster-streifen {
+    position: absolute;
+    bottom: 35px;
+    left: 15px;
+    right: 15px;
+    height: 6px;
+    background-color: rgba(255,255,255,0.15);
+    border-radius: 3px;
+}
+
+/* Knopf */
+.toaster-knopf {
+    position: absolute;
+    bottom: 48px;
+    right: 22px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #888, #333);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+/* Hebel */
+.toaster-hebel {
+    position: absolute;
+    bottom: 30px;
+    right: 48px;
+    width: 10px;
+    height: 30px;
+    background: linear-gradient(to bottom, #aaa, #555);
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+
+/* Füße */
+.toaster-fuss {
+    position: absolute;
+    bottom: -18px;
+    width: 30px;
+    height: 18px;
+    background: linear-gradient(to bottom, #444, #222);
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.4);
+}
+
+.toaster-fuss.links  { left: 30px; }
+.toaster-fuss.rechts { right: 30px; }
+
+/* ===== Status Box ===== */
+.status-box {
+    background-color: #0f3460;
+    border-radius: 10px;
+    padding: 1rem;
+    font-size: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.status-box span {
+    font-weight: bold;
+    color: #e94560;
+}
+
+/* ===== Controls ===== */
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.controls label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.controls input[type="range"] {
+    flex: 1;
+    accent-color: #e94560;
+}
+
+.controls input[type="number"] {
+    width: 70px;
+    padding: 0.3rem;
+    border-radius: 6px;
+    border: 1px solid #e94560;
+    background-color: #1a1a2e;
+    color: #eaeaea;
+    text-align: center;
+}
+
+/* ===== Buttons ===== */
+button {
+    padding: 0.6rem 1rem;
+    border: none;
+    border-radius: 8px;
+    background-color: #e94560;
+    color: white;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+button:hover {
+    background-color: #c0392b;
+}
+
+/* ===== Meldungen ===== */
+.meldung {
+    min-height: 2rem;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    text-align: center;
+    display: none;
+}
+
+.meldung.success {
+    display: block;
+    background-color: #1e8449;
+    color: white;
+}
+
+.meldung.error {
+    display: block;
+    background-color: #922b21;
+    color: white;
+}
