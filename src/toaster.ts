@@ -1,6 +1,6 @@
-// Klasse Temperatursensor
+// ===== Klasse Temperatursensor =====
 // Simuliert einen Temperatursensor, der die aktuelle Temperatur misst
-// und prüft ob die maximale Temperatur überschritten wurde
+// und prüft, ob die maximale Temperatur überschritten wurde
 export class Temperatursensor {
 
     private temperatur: number;
@@ -14,18 +14,14 @@ export class Temperatursensor {
         return this.temperatur;
     }
 
-    // Prüft ob die gemessene Temperatur über 500°C liegt
-    // Gibt true zurück wenn die Temperatur überschritten wurde
+    // Prüft, ob die gemessene Temperatur über 500°C liegt
+    // Gibt true zurück, wenn die Temperatur überschritten wurde
     public tempUeberschreitung(gemesseneTemp: number): boolean {
         return gemesseneTemp > 500;
     }
 }
 
-
-
-
-
-// Klasse Toaster
+// ===== Klasse Toaster =====
 // Simuliert einen einfachen Toaster mit grundlegenden Funktionen
 export class Toaster {
 
@@ -44,7 +40,7 @@ export class Toaster {
     }
 
     // Legt Toastscheiben ein
-    // Prüft ob genügend Schächte verfügbar sind
+    // Prüft, ob genügend Schächte verfügbar sind
     public toastReintun(anzahl: number): void {
         if (this.anzahlToasts + anzahl > this.schaechte) {
             console.log("Nicht genug Platz im Toaster!");
@@ -111,13 +107,18 @@ export class Toaster {
             default:                 return "ungetoastet";
         }
     }
+
+    // Gibt die CSS-Klasse für die Gehäusefarbe zurück
+    public getFarbeKlasse(): string {
+        switch (this.farbe) {
+            case "rot":  return "rot";
+            case "blau": return "blau";
+            default:     return "";
+        }
+    }
 }
 
-
-
-
-
-// Klasse SuperToaster
+// ===== Klasse SuperToaster =====
 // Erbt von Toaster und erweitert ihn um einen Temperatursensor
 // Bricht den Toastvorgang ab wenn die Temperatur über 500°C liegt
 export class SuperToaster extends Toaster {
@@ -130,7 +131,7 @@ export class SuperToaster extends Toaster {
     }
 
     // Überschreibt die toasten()-Methode der Elternklasse
-    // Prüft zuerst die Temperatur bevor der Toastvorgang gestartet wird
+    // Prüft zuerst die Temperatur, bevor der Toastvorgang gestartet wird
     public toasten(): boolean {
         const gemesseneTemp = this.meinSensor.tempMessen();
 
@@ -145,5 +146,10 @@ export class SuperToaster extends Toaster {
     // Setzt die Temperatur des Sensors von außen
     public setTemperatur(temp: number): void {
         this.meinSensor = new Temperatursensor(temp);
+    }
+
+    // ===== Getter =====
+    public getTemperatur(): number {
+        return this.meinSensor.tempMessen();
     }
 }

@@ -63,7 +63,6 @@ main {
 
 .toaster-svg {
     position: relative;
-    width: 260px;
     height: 180px;
 }
 
@@ -72,7 +71,6 @@ main {
     position: absolute;
     bottom: 20px;
     left: 0;
-    width: 260px;
     height: 120px;
     border-radius: 18px 18px 10px 10px;
     display: flex;
@@ -128,7 +126,7 @@ main {
 /* Dekorativer Streifen */
 .toaster-streifen {
     position: absolute;
-    bottom: 35px;
+    bottom: 18px;
     left: 15px;
     right: 15px;
     height: 6px;
@@ -139,7 +137,7 @@ main {
 /* Knopf */
 .toaster-knopf {
     position: absolute;
-    bottom: 48px;
+    bottom: 28px;
     right: 22px;
     width: 18px;
     height: 18px;
@@ -151,7 +149,7 @@ main {
 /* Hebel */
 .toaster-hebel {
     position: absolute;
-    bottom: 30px;
+    bottom: 10px;
     right: 48px;
     width: 10px;
     height: 30px;
